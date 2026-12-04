@@ -130,7 +130,7 @@ optima = rombo.transform_filter(alt.datum['Optima']).encode(color = alt.value('#
 
 
 st.altair_chart(simuladas + tu_cartera + optima)
-
+if indice_optima is not None:
 st.subheader('Composicion de la cartera optima')
 composicion = pd.DataFrame({'Activo': tickers, 'Peso inicial (%)': carteras [indice_optima]*100,})
 
