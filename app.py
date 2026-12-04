@@ -115,7 +115,8 @@ grafico = alt.Chart(comparacion).encode(
     tooltip = ['Cartera','Volatilidad anualiazada','Retorno promedio anualizado'],)
 
  #grafico de simulaciones 
- simuladas = grafico.transform_filter(alt.datum.Cartera == 'Aleatoria').mark_circle(color='#60a5fa',size = 45 , opacity = 0.35 ,)
+ simuladas = grafico.transform_filter(alt.datum.Cartera == 'Aleatoria').mark_circle(color='#60a5fa',size = 45 , opacity = 0.35
+ )
 
  rombo = grafico.mark_point(shape='diamond',filled=True, size=240, opacity=1)
  tu_cartera = rombo.transform_filter(alt.datum.Cartera == 'Tu cartera').encode(color = alt.value('#af97316'),)
