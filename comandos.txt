@@ -4,7 +4,7 @@
 python3 -m venv .venv
 
 # activar ambiente virtual 
-source . venv/bin/activate
+source  .venv/bin/activate
 
 # instalar librerias desde archivo requirements
 pip3 install -r requirements.txt
