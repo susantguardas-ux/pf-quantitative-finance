@@ -111,6 +111,7 @@ if not ratios.empty:
     comparacion.loc[indice_optima,'Optima'] = True 
 
 st.subheader('Retorno y volatilidad de las carteras ')
+
 grafico = alt.Chart(comparacion).encode(
     x = alt.X('Volatilidad anualizada:Q',title = 'Volatilidad anualizada (%)'),
     y = alt.Y('Retorno promedio anualizado:Q',title = 'Retorno promedio anualizado (%)',),
@@ -123,9 +124,10 @@ grafico = alt.Chart(comparacion).encode(
  rombo = grafico.mark_point(shape='diamond',filled=True, size=240, opacity=1)
 
  tu_cartera = rombo.transform_filter(alt.datum.Cartera == 'Tu cartera').encode(color = alt.value('#f97316'))
- 
 
- optima = rombo.transform_filter(alt.datum['Optima']).encode(color = alt.value('#22c55e'),)
+
+ optima = rombo.transform_filter(alt.datum['Optima']).encode(color = alt.value('#22c55e'))
+
 
  st.altair_chart(simuladas + tu_cartera + optima)
 
@@ -133,6 +135,8 @@ st.subheader('Composicion de la cartera optima')
 composicion = pd.DataFrame({'Activo': tickers, 'Peso inicial (%)': carteras [indice_optima]*100,})
 
 st.dataframe(composicion.round(2),hide_index=True)
+else:
+    st.info("No se encontró una cartera óptima con volatilidad positiva.")
 
 
 
