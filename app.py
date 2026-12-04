@@ -104,21 +104,26 @@ con_volatilidad = comparacion[comparacion['Volatilidad anualizada'] > 0]
 ratios = (con_volatilidad['Retorno promedio anualizado']/con_volatilidad['Volatilidad anualizada'])
 
 comparacion['Optima'] = False
+indice_optima = None
+
 if not ratios.empty:
     indice_optima = ratios.idxmax()
     comparacion.loc[indice_optima,'Optima'] = True 
 
-st.subheader('Retornos y volatilidad de las cartera ')
+st.subheader('Retorno y volatilidad de las carteras ')
 grafico = alt.Chart(comparacion).encode(
-    x = 'Volatilidad anualizada',
-    y = 'Retorno promedio anualizado',
-    tooltip = ['Cartera','Volatilidad anualiazada','Retorno promedio anualizado'],)
+    x = alt.X('Volatilidad anualizada:Q',title = 'Volatilidad anualizada (%)'),
+    y = alt.Y('Retorno promedio anualizado:Q',title = 'Retorno promedio anualizado (%)',),
+    tooltip = ['Cartera:N','Volatilidad anualiazada:Q','Retorno promedio anualizado:Q',],)
+
 
  #grafico de simulaciones 
- simuladas = grafico.transform_filter(alt.datum.Cartera == 'Aleatoria').mark_circle(color='#60a5fa',size = 45 , opacity = 0.35)
+ simuladas = grafico.transform_filter(alt.datum.Cartera == 'Aleatoria').mark_circle(color='#60a5fa',size =45 , opacity = 0.35)
 
  rombo = grafico.mark_point(shape='diamond',filled=True, size=240, opacity=1)
- tu_cartera = rombo.transform_filter(alt.datum.Cartera == 'Tu cartera').encode(color = alt.value('#af97316'),)
+
+ tu_cartera = rombo.transform_filter(alt.datum.Cartera == 'Tu cartera').encode(color = alt.value('#f97316'))
+ 
 
  optima = rombo.transform_filter(alt.datum['Optima']).encode(color = alt.value('#22c55e'),)
 
